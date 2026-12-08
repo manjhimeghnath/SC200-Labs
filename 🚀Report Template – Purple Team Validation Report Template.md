@@ -1,4 +1,4 @@
-# 🚀 Purple Team Validation Report Template
+# 🚀Report Template – Purple Team Validation Report Template
 ## 🟣 Microsoft Sentinel Advanced Threat Simulation & Detection Validation Report
 
 > *"Purple Teaming is not about proving success. It is about discovering gaps, validating controls, and continuously improving security operations."*
