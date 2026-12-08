@@ -1,4 +1,4 @@
-# 🚀 Lab 22 – Microsoft Sentinel Insider Risk & Data Exfiltration Detection
+# 🚀Lab 22 – Microsoft Sentinel Insider Risk & Data Exfiltration Detection
 ## 📤 Detecting Insider Threats, Sensitive Data Theft, and Unauthorized Information Movement
 
 > *"Not every threat comes from the outside. Some of the most damaging incidents involve trusted identities, legitimate access, and sensitive data leaving the organization unnoticed."*
