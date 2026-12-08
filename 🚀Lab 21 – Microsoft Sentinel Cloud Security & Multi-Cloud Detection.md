@@ -1,4 +1,4 @@
-# 🚀 Lab 21 – Microsoft Sentinel Cloud Security & Multi-Cloud Detection
+# 🚀Lab 21 – Microsoft Sentinel Cloud Security & Multi-Cloud Detection
 ## ☁️ Detecting Cloud-Native Threats Across Azure, AWS, and Google Cloud Platforms
 
 > *"Attackers no longer target only endpoints and servers. Modern adversaries target cloud identities, subscriptions, storage accounts, APIs, permissions, and cloud management planes."*
