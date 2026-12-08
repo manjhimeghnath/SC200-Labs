@@ -1,4 +1,4 @@
-# 🚀 Lab 19 – Microsoft Sentinel Identity Attack Detection & Credential Theft Operations
+# 🚀Lab 19 – Microsoft Sentinel Identity Attack Detection & Credential Theft Operations
 ## 🔐 Detecting Modern Identity-Based Attacks Across The Entire Authentication Lifecycle
 
 > *"Modern attackers no longer break into networks. They log in using stolen identities, abused trust relationships, compromised sessions, and legitimate authentication mechanisms."*
