@@ -1,4 +1,4 @@
-# 🚀 Lab 20 – Microsoft Sentinel Lateral Movement & Ransomware Attack Investigation
+# 🚀Lab 20 – Microsoft Sentinel Lateral Movement & Ransomware Attack Investigation
 ## 🦠 Detecting Adversary Movement Across The Enterprise and Investigating Modern Ransomware Campaigns
 
 > *"Ransomware does not begin with encryption. It begins with reconnaissance, privilege escalation, lateral movement, and attacker persistence inside the environment."*
