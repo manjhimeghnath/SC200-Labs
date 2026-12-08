@@ -1,4 +1,4 @@
-# 🚀 Lab 18 – Microsoft Sentinel MITRE ATT&CK Coverage Validation & Threat Mapping
+# 🚀Lab 18 – Microsoft Sentinel MITRE ATT&CK Coverage Validation & Threat Mapping
 ## 🎯 Measuring, Validating, and Optimizing Detection Coverage Across The Entire ATT&CK Framework
 
 > *"You cannot defend against what you cannot measure. ATT&CK Mapping transforms security monitoring from reactive operations into a strategic defense program."*
