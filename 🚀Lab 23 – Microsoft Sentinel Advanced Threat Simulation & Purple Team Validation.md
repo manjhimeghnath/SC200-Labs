@@ -1,4 +1,4 @@
-# 🚀 Lab 23 – Microsoft Sentinel Advanced Threat Simulation & Purple Team Validation
+# 🚀Lab 23 – Microsoft Sentinel Advanced Threat Simulation & Purple Team Validation
 ## 🔴🟣 Validating Detection Effectiveness Through Realistic Threat Emulation and Purple Team Operations
 
 > *"The true measure of a SOC is not the number of detections it has, but its ability to detect, investigate, and respond when an attack actually occurs."*
