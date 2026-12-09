@@ -21,29 +21,33 @@ The diagram below illustrates how raw telemetry across XDR, Analytics, and Data 
 ```mermaid
 flowchart TB
     subgraph Telemetry["1. Multi-Tier Security Telemetry"]
-        XDR_T[("Defender XDR Tables<br/>(DeviceProcessEvents, DeviceNetworkEvents,<br/>IdentityLogonEvents, EmailEvents)")]
-        ANA_T[("Sentinel Analytics Tier<br/>(SigninLogs, SecurityEvent,<br/>CommonSecurityLog)")]
-        LAKE_T[("Sentinel Data Lake Tier<br/>(Long-Term & High-Volume Verbose Logs)")]
+        XDR_T[("Defender XDR Tables<br/>DeviceProcessEvents, DeviceNetworkEvents,<br/>IdentityLogonEvents, EmailEvents")]
+        ANA_T[("Sentinel Analytics Tier<br/>SigninLogs, SecurityEvent,<br/>CommonSecurityLog")]
+        LAKE_T[("Sentinel Data Lake Tier<br/>Long-Term & High-Volume Verbose Logs")]
     end
 
     subgraph HuntingEngine["2. KQL Hunting & Aggregation Layer"]
-        ADV_KQL["Advanced KQL Hunting<br/>(join, parse, extract, arg_max, make_set)"]
-        TA["Threat Analytics<br/>(Emerging Threat Reports & Hunting Queries)"]
-        KQL_JOB["Data Lake KQL Jobs<br/>(Asynchronous Deep Historical Scans)"]
-        SUM_RULE["Summary Rule Tables<br/>(Scheduled Aggregation -> Analytics Tier)"]
+        ADV_KQL["Advanced KQL Hunting<br/>join, parse, extract, arg_max, make_set"]
+        TA["Threat Analytics<br/>Emerging Threat Reports & Hunting Queries"]
+        KQL_JOB["Data Lake KQL Jobs<br/>Asynchronous Deep Historical Scans"]
+        SUM_RULE["Summary Rule Tables<br/>Scheduled Aggregation to Analytics Tier"]
     end
 
     subgraph GraphNotebooks["3. Visual Graph & Programmatic Investigation"]
-        H_GRAPH["Hunting Graphs<br/>(Visual Blast Radius & Pivot Exploration)"]
-        S_GRAPH["Sentinel Graph<br/>(Unified Security Entity Relationship Model)"]
-        NB_MCP["Sentinel Notebooks + MCP Server<br/>(Jupyter/Python & AI Agent Tool Context)"]
+        H_GRAPH["Hunting Graphs<br/>Visual Blast Radius & Pivot Exploration"]
+        S_GRAPH["Sentinel Graph<br/>Unified Security Entity Relationship Model"]
+        NB_MCP["Sentinel Notebooks + MCP Server<br/>Jupyter/Python & AI Agent Tool Context"]
     end
 
-    XDR_T & ANA_T --> ADV_KQL
+    XDR_T --> ADV_KQL
+    ANA_T --> ADV_KQL
     TA --> ADV_KQL
     LAKE_T --> KQL_JOB
-    LAKE_T & ANA_T --> SUM_RULE --> ANA_T
-    ADV_KQL --> H_GRAPH & S_GRAPH
+    LAKE_T --> SUM_RULE
+    ANA_T --> SUM_RULE
+    SUM_RULE --> ANA_T
+    ADV_KQL --> H_GRAPH
+    ADV_KQL --> S_GRAPH
     S_GRAPH <--> NB_MCP
     KQL_JOB --> NB_MCP
 
@@ -78,7 +82,7 @@ In **Defender XDR Advanced Hunting** (`Hunting > Advanced hunting`), you can cor
 1. Open the **Microsoft Defender portal** (`https://security.microsoft.com`) and go to **Hunting > Advanced hunting**.
 2. Paste and run the following query to correlate suspicious scripting/LotL processes (`DeviceProcessEvents`) with outbound external network connections (`DeviceNetworkEvents`) within a 5-minute window:
 
-```kusto
+```kql
 let SuspiciousBinaries = dynamic(["powershell.exe", "pwsh.exe", "mshta.exe", "rundll32.exe", "regsvr32.exe", "certutil.exe"]);
 let ProcEvents = DeviceProcessEvents
 | where Timestamp > ago(7d)
@@ -102,7 +106,7 @@ ProcEvents
 
 1. Run a second hunting query to identify user accounts authenticating to **3 or more distinct hosts** over SMB/RDP (`IdentityLogonEvents`) and isolate **first-time logon anomalies** using `leftanti`:
 
-```kusto
+```kql
 // Baseline known user-to-device pairs over the prior 14 days (excluding last 24h)
 let HistoricalBaseline = IdentityLogonEvents
 | where Timestamp between (ago(14d) .. ago(1d))
@@ -145,11 +149,11 @@ IdentityLogonEvents
 
 ```mermaid
 flowchart LR
-    U["Compromised User<br/>(alex.morgan@contoso.com)"] -- "Signed in from" --> IP["External Malicious IP<br/>(198.51.100.42)"]
-    U -- "Logged onto" --> D1["Initial Host<br/>(win-sc200-target)"]
-    D1 -- "Spawned Process" --> P1["powershell.exe -enc ..."]
-    D1 -- "SMB / RDP Lateral Logon" --> D2["Secondary Host<br/>(srv-sc200-app01)"]
-    D2 -- "Accessed File" --> F1["Sensitive_Credentials.xlsx"]
+    U["Compromised User<br/>alex.morgan@contoso.com"] -->|Signed in from| IP["External Malicious IP<br/>198.51.100.42"]
+    U -->|Logged onto| D1["Initial Host<br/>win-sc200-target"]
+    D1 -->|Spawned Process| P1["powershell.exe -enc ..."]
+    D1 -->|SMB / RDP Lateral Logon| D2["Secondary Host<br/>srv-sc200-app01"]
+    D2 -->|Accessed File| F1["Sensitive_Credentials.xlsx"]
 
     classDef user fill:#312E81,stroke:#818CF8,color:#FFFFFF;
     classDef ip fill:#7F1D1D,stroke:#FCA5A5,color:#FFFFFF;
@@ -164,7 +168,7 @@ flowchart LR
 
 1. In **Advanced hunting**, run a query returning entity columns (`DeviceName`, `AccountUpn`, `RemoteIP`, `SHA256`):
 
-```kusto
+```kql
 union DeviceNetworkEvents, DeviceLogonEvents
 | where Timestamp > ago(7d)
 | where isnotempty(DeviceName) and (isnotempty(AccountName) or isnotempty(RemoteIP))
@@ -216,7 +220,7 @@ When organizations retain verbose firewall, DNS, or proxy logs in the **Sentinel
    * **Time range:** Last `90 days` (spanning both Analytics and Data Lake retention windows).
    * **Query:**
 
-```kusto
+```kql
 CommonSecurityLog
 | where DestinationIP in ("198.51.100.42", "203.0.113.88") or DeviceAction =~ "blocked"
 | summarize HitCount = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
@@ -236,7 +240,7 @@ CommonSecurityLog
    * **Aggregation schedule:** Every `1 hour` (bin size `1h`).
    * **KQL Aggregation Query:**
 
-```kusto
+```kql
 CommonSecurityLog
 | summarize
     TotalConnections = count(),
@@ -301,7 +305,9 @@ The **Microsoft Sentinel MCP Server** allows AI clients (such as VS Code Copilot
 ```
 
 2. Authenticate with your Entra ID analyst identity (enforcing least-privilege **Microsoft Sentinel Reader** RBAC) and issue a natural-language hunting prompt through the MCP-connected agent:
+
    > *"Using the Sentinel MCP tools, inspect the schema of `MicrosoftGraphActivityLogs` and `DeviceProcessEvents`, then generate and execute a KQL hunt for encoded PowerShell processes spawned within 10 minutes of a high-volume Graph API mail enumeration burst."*
+
 3. Verify how the MCP Server translates the request into structured tool calls (`list_tables`, `get_table_schema`, `run_kql_query`), executes the query under your RBAC permissions, and returns grounded telemetry without manual copy-pasting.
 
 > 📸 **[SCREENSHOT PLACEHOLDER 5.1]**
