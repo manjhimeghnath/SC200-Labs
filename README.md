@@ -29,15 +29,13 @@ This repository provides a structured, hands-on curriculum for mastering **Micro
 
 ## 🏗️ High-Level Platform Flow
 
-```
+```mermaid
 flowchart LR
-    Sources["XDR, Sentinel, Purview,<br/>Graph & 3rd-Party Logs"] --> Ingest["AMA / DCR / CCF &<br/>Analytics + Data Lake Tiers"]
-    Ingest --> Detect["Scheduled / NRT Rules,<br/>ASIM, KQL & Threat Intel"]
-    Detect --> Respond["Attack Disruption, Logic Apps,<br/>Security Copilot & MCP"]
-    Respond --> Govern["MITRE ATT&CK, KPIs &<br/>SOC Maturity Roadmap"]
+    A["XDR, Sentinel, Purview,<br/>Graph & 3rd-Party Logs"] --> B["AMA, DCR, CCF and<br/>Analytics + Data Lake Tiers"]
+    B --> C["Scheduled and NRT Rules,<br/>ASIM, KQL and Threat Intel"]
+    C --> D["Attack Disruption, Logic Apps,<br/>Security Copilot and MCP"]
+    D --> E["MITRE ATT&CK, KPIs and<br/>SOC Maturity Roadmap"]
 ```
-
----
 
 ## 🚀 Quick Start
 
