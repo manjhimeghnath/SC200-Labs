@@ -5,10 +5,10 @@
 **1. Real-Time Containment vs. Post-Incident Automation
 During a simulated ransomware intrusion, a compromised endpoint begins encrypting files and attempting lateral movement within seconds of initial execution. You want a built-in capability to automatically contain the active attack in real time based on high-confidence Defender XDR signals before an analyst intervenes. What should you rely on?**
 
-A. A Microsoft Sentinel automation rule triggered on incident creation
-B. Automatic attack disruption in Microsoft Defender XDR
-C. A scheduled analytics rule running every 5 minutes
-D. A manual Live Response session started by a Tier-2 analyst
+-A. A Microsoft Sentinel automation rule triggered on incident creation
+-B. Automatic attack disruption in Microsoft Defender XDR
+-C. A scheduled analytics rule running every 5 minutes
+-D. A manual Live Response session started by a Tier-2 analyst
 
 **Answer: B**
 **Explanation:** Automatic attack disruption in Microsoft Defender XDR uses high-confidence cross-signal telemetry to automatically contain fast-moving attacks without waiting for manual triage or a scheduled query interval. Sentinel automation rules act on incidents after creation, scheduled rules run on intervals, and Live Response is interactive/manual.
