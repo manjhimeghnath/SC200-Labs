@@ -1,4 +1,4 @@
-# Lab 2 — Incident Response, Endpoint Forensics, Purview & Graph Investigation
+# Lab — Incident Response, Endpoint Forensics, Purview & Graph Investigation
 `[SC-200 | Domain 2 | Incident Triage, Device Forensics, Live Response, M365 & Graph Telemetry]`
 
 > A single-page GitHub lab guide covering Microsoft Sentinel and Microsoft Defender XDR incident triage and correlation, endpoint device timelines and **Live Response**, **Microsoft Purview Audit** and **Content search in eDiscovery**, **Microsoft Graph activity logs**, KQL correlation drills, PowerShell automation snippets, cost-saving practices, Mermaid diagrams, and evidence placeholders.
