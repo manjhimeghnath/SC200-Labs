@@ -1,4 +1,4 @@
-# Lab 3 — Threat Hunting, Hunting Graphs, Sentinel Graph, Data Lake Jobs & Notebooks
+# Lab — Threat Hunting, Hunting Graphs, Sentinel Graph, Data Lake Jobs & Notebooks
 `[SC-200 | Domain 3 | Advanced Hunting, Threat Analytics, Graph Exploration, Data Lake & Notebooks]`
 
 > A single-page GitHub lab guide covering **Perform threat hunting (20–25%)** for Exam SC-200: **Advanced Hunting** in Microsoft Defender XDR, **Threat analytics**, **hunting graphs** (including blast radius), **Sentinel Graph**, **KQL jobs in Data lake** and **Summary rule tables**, **Notebooks** connected to the **Sentinel MCP Server**, KQL hunting drills, PowerShell automation snippets, cost-saving practices, Mermaid diagrams, and evidence placeholders.
