@@ -9,7 +9,7 @@ During a simulated ransomware intrusion, a compromised endpoint begins encryptin
 - B. Automatic attack disruption in Microsoft Defender XDR
 - C. A scheduled analytics rule running every 5 minutes
 - D. A manual Live Response session started by a Tier-2 analyst
-
+<span style="color:green">**Answer: B**</span>
 **Answer: B**
 **Explanation:** Automatic attack disruption in Microsoft Defender XDR uses high-confidence cross-signal telemetry to automatically contain fast-moving attacks without waiting for manual triage or a scheduled query interval. Sentinel automation rules act on incidents after creation, scheduled rules run on intervals, and Live Response is interactive/manual.
 
